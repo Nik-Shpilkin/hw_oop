@@ -100,37 +100,47 @@ class Reviewer(Mentor):
     def __str__(self):
         return f"Имя: {self.name}\nФамилия: {self.surname}"
 
-#Проверка Задания 3
-print("\n--- Проверка сравнения ---")
-student1 = Student('Петя', 'Иванов', 'М')
-student2 = Student('Вася', 'Петров', 'М')
-student1.grades = {'Python': [8, 9]}
-student2.grades = {'Python': [5, 6]}
+def avg_hw_grade(students, course):
+    all_grades = []
+    for student in students:
+        if course in student.grades:
+            all_grades.extend(student.grades[course])
+    if all_grades:
+        return sum(all_grades) / len(all_grades)
+    else:
+        return 0 
 
-print(student1 > student2)
-print(student1 < student2)
-print(student1 == student2)
 
-lecturer1 = Lecturer('Иван', 'Иванов')
-lecturer2 = Lecturer('Пётр', 'Петров')
-lecturer1.grades = {'Python': [10, 10]}
-lecturer2.grades = {'Python': [7, 8]}
+def avg_lecture_grade(lecturers, course):
+    all_grades = []
+    for lecturer in lecturers:
+        if course in lecturer.grades:
+            all_grades.extend(lecturer.grades[course])
 
-print(lecturer1 > lecturer2)
-print(lecturer1 < lecturer2)
-print(lecturer1 == lecturer2)
-print()
-reviewer = Reviewer('Some', 'Buddy')
-print(reviewer)
+    if all_grades:
+        return sum(all_grades) / len(all_grades)
+    else:
+        return 0 
+    
+# --- Проверка Задания №4 ---
+print("\n--- Проверка средних оценок ---")
 
-print("\n--- Проверка лектора и проверяющего ---")
-lecturer = Lecturer('Some', 'Buddy')
-lecturer.grades = {'Python': [9.9]}
-print(lecturer)
+# Создаем 2 студентов
+s1 = Student('Никита', 'Шпилькин', 'М')
+s2 = Student('Иван', 'Иванов', 'М')
+s1.courses_in_progress += ['Python']
+s2.courses_in_progress += ['Python']
+s1.grades = {'Python': [8, 9]}
+s2.grades = {'Python': [5, 6]}
 
-print("\n--- Проверка студента ---")
-some_student = Student('Ruoy', 'Eman', 'your_gender')
-some_student.courses_in_progress += ['Python', 'Git']
-some_student.finished_courses += ['Введение в программирование']
-some_student.grades = {'Python': [9, 10]}
-print(some_student)
+# Создаем 2 лекторов
+l1 = Lecturer('Петр', 'Петров')
+l2 = Lecturer('Сергей', 'Сергеев')
+l1.courses_attached += ['Python']
+l2.courses_attached += ['Python']
+l1.grades = {'Python': [10, 10]}
+l2.grades = {'Python': [7, 8]}
+
+# Вызываем  функции
+print("Средняя оценка за ДЗ по Python:", avg_hw_grade([s1, s2], 'Python'))
+print("Средняя оценка за лекции по Python:", avg_lecture_grade([l1, l2], 'Python'))
